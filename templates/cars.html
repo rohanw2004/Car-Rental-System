@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Car Catalogue | BOOKMYCAR.COM{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">BOOKMYCAR.COM</span><h1>Car Catalogue</h1><p>Choose a vehicle from the available catalogue.</p></div></section>
+<section class="wrap section-block" id="catalogue">
+  <form class="filter-bar" method="get" action="{{ url_for('cars') }}">
+    <input type="search" name="q" value="{{ search }}" placeholder="Search by car, make or category">
+    <select name="category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item.category }}" {% if selected_category == item.category %}selected{% endif %}>{{ item.category }}</option>{% endfor %}</select>
+    <button class="btn" type="submit">Search Cars</button><a class="btn btn-muted" href="{{ url_for('cars') }}">Reset</a>
+  </form>
+  <div class="car-grid">
+    {% for car in cars %}
+      <article class="car-card">
+        <div class="car-card-image"><span class="car-category">{{ car.category }}</span><img src="{{ car.image_url or url_for('static', filename='images/car-placeholder.svg') }}" alt="{{ car.name }}"></div>
+        <div class="car-card-body"><h3>{{ car.name }}</h3><p>{{ car.make }} {{ car.model }} · {{ car.seats }} seats</p><div class="spec-chips"><span>{% if car.ac_supported %}AC Supported{% else %}Non-AC{% endif %}</span><span>{{ car.registration_no }}</span></div><div class="car-card-bottom"><span class="rate">₹{{ '%.2f'|format(car.rate_per_km) }} <small>/ km</small></span><a class="btn btn-small" href="{{ url_for('car_detail', car_id=car.id) }}">Details</a></div></div>
+      </article>
+    {% else %}<p class="empty-state">No cars match your search.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

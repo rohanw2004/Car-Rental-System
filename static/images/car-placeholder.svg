@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" role="img" aria-label="Illustration of a modern car">
+  <defs>
+    <linearGradient id="body" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f5d85b"/><stop offset=".46" stop-color="#ef8a37"/><stop offset="1" stop-color="#a83d30"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9ce2ee"/><stop offset="1" stop-color="#29334f"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <ellipse cx="350" cy="276" rx="260" ry="25" fill="#050408" opacity=".65" filter="url(#shadow)"/>
+  <path d="M105 218 L135 166 Q151 145 194 137 L260 78 Q279 61 321 61 L442 61 Q474 63 495 91 L554 158 L598 173 Q620 181 625 207 L628 238 Q626 253 607 256 L92 256 Q77 254 80 236 L84 221 Z" fill="url(#body)" stroke="#ffcf69" stroke-width="5"/>
+  <path d="M183 150 L270 89 Q284 80 316 80 L357 80 L357 151 Z" fill="url(#glass)" stroke="#2e2740" stroke-width="8"/>
+  <path d="M372 80 L438 80 Q461 83 477 107 L515 151 L372 151 Z" fill="url(#glass)" stroke="#2e2740" stroke-width="8"/>
+  <path d="M359 81 L359 153" stroke="#31283d" stroke-width="9"/>
+  <path d="M105 214 Q159 196 222 198 L540 198 Q583 198 620 217 L620 238 Q619 251 601 252 L96 252 Q83 251 84 236 Z" fill="url(#body)"/>
+  <path d="M90 210 L136 195 L174 196 L163 220 L98 226 Z" fill="#fff4c5" stroke="#f2aa5a" stroke-width="4"/>
+  <path d="M557 190 L610 205 L619 220 L569 220 Z" fill="#e24b3e" stroke="#8e2c34" stroke-width="3"/>
+  <path d="M233 179 L320 179" stroke="#ffe49a" stroke-width="5" opacity=".7"/>
+  <path d="M400 179 L482 179" stroke="#ffe49a" stroke-width="5" opacity=".7"/>
+  <circle cx="202" cy="247" r="49" fill="#101019" stroke="#92909b" stroke-width="8"/>
+  <circle cx="202" cy="247" r="25" fill="#a5a6ae" stroke="#34333c" stroke-width="7"/>
+  <circle cx="202" cy="247" r="9" fill="#393945"/>
+  <circle cx="522" cy="247" r="49" fill="#101019" stroke="#92909b" stroke-width="8"/>
+  <circle cx="522" cy="247" r="25" fill="#a5a6ae" stroke="#34333c" stroke-width="7"/>
+  <circle cx="522" cy="247" r="9" fill="#393945"/>
+  <path d="M104 268 Q350 292 624 268" fill="none" stroke="#f5d85b" stroke-width="3" opacity=".4"/>
+</svg>

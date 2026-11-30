@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Register | BOOKMYCAR.COM{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">CUSTOMER ACCOUNT</span><h1>New Registration</h1><p>Create an account to view your bookings later.</p></div></section>
+<section class="wrap section-block narrow-wrap"><form method="post" class="form-panel auth-panel"><h2>Customer Registration</h2><label>Full Name *<input name="name" required value="{{ request.form.get('name','') }}"></label><label>Email Address *<input type="email" name="email" required value="{{ request.form.get('email','') }}"></label><label>Contact Number<input name="contact" value="{{ request.form.get('contact','') }}"></label><label>Password *<input type="password" name="password" minlength="8" required></label><p class="form-note">Use at least 8 characters for your password.</p><button class="btn btn-gold btn-wide" type="submit">Create Account</button><p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Login here</a></p></form></section>
+{% endblock %}

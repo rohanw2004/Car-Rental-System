@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Choose Your Bank | BOOKMYCAR.COM{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">PAYMENT SCREEN</span><h1>Choose Your Bank</h1><p>Select a bank preference to complete this demonstration flow.</p></div></section>
+<section class="wrap section-block narrow-wrap"><div class="bank-panel"><div class="bank-car"><img src="{{ url_for('static', filename='images/car-placeholder.svg') }}" alt="Car illustration"><div><b>BOOKING {{ booking.booking_code }}</b><span>Customer: {{ booking.customer_name }}</span></div></div><form method="post"><div class="bank-list">{% for bank in banks %}<label class="bank-option"><input type="radio" name="bank" value="{{ bank }}" required {% if booking.payment_bank == bank %}checked{% endif %}><span class="bank-icon">₹</span><span>{{ bank }}</span><span class="bank-arrow">→</span></label>{% endfor %}</div><p class="form-note">Demo only: selecting a bank records your preference. No card/bank credentials are requested and no transaction is made.</p><button class="btn btn-gold btn-wide" type="submit">Save Bank Selection</button></form></div></section>
+{% endblock %}

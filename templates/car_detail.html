@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ car.name }} | BOOKMYCAR.COM{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">VEHICLE DETAILS</span><h1>{{ car.name }}</h1><p>{{ car.make }} {{ car.model }} · {{ car.category }}</p></div></section>
+<section class="wrap section-block"><div class="detail-layout"><div class="detail-image"><img src="{{ car.image_url or url_for('static', filename='images/car-placeholder.svg') }}" alt="{{ car.name }}"></div><div class="detail-info"><span class="eyebrow">CAR INFORMATION</span><h2>{{ car.name }}</h2><p>{{ car.features or 'Contact the rental office for more information about this vehicle.' }}</p><div class="detail-table"><div><span>Car Number</span><b>{{ car.registration_no }}</b></div><div><span>Segment</span><b>{{ car.category }}</b></div><div><span>No. of Seats</span><b>{{ car.seats }}</b></div><div><span>AC Support</span><b>{{ 'Yes' if car.ac_supported else 'No' }}</b></div><div><span>Rate per KM</span><b>₹{{ '%.2f'|format(car.rate_per_km) }}</b></div></div><a class="btn btn-gold btn-wide" href="{{ url_for('book_car', car_id=car.id) }}">Book This Car</a><a class="back-link" href="{{ url_for('cars') }}">← Back to catalogue</a></div></div></section>
+{% endblock %}

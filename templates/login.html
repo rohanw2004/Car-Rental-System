@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Login | BOOKMYCAR.COM{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">CUSTOMER ACCOUNT</span><h1>Login</h1><p>Sign in to view your booking history.</p></div></section>
+<section class="wrap section-block narrow-wrap"><form method="post" class="form-panel auth-panel"><h2>Customer Login</h2><label>Email Address<input type="email" name="email" required></label><label>Password<input type="password" name="password" required></label><button class="btn btn-gold btn-wide" type="submit">Login</button><p class="auth-switch">New customer? <a href="{{ url_for('register') }}">Create an account</a></p></form></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Feedback | BOOKMYCAR.COM{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">CUSTOMER COMMENTS</span><h1>Feedback</h1><p>Share your comments or suggestions with the rental team.</p></div></section>
+<section class="wrap section-block narrow-wrap"><form method="post" class="form-panel"><h2>Customer Feedback Form</h2><div class="form-grid"><label>Name *<input name="name" required value="{{ request.form.get('name', current_user or '') }}"></label><label>Email<input type="email" name="email" value="{{ request.form.get('email','') }}"></label><label class="full-field">Comments *<textarea name="message" rows="5" required>{{ request.form.get('message','') }}</textarea></label></div><button class="btn btn-gold btn-wide" type="submit">Submit Feedback</button></form></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings | BOOKMYCAR.COM{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">CUSTOMER AREA</span><h1>My Bookings</h1><p>Review the bookings linked to your account.</p></div></section>
+<section class="wrap section-block"><div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Car</th><th>Pickup</th><th>Return</th><th>Status</th><th>Action</th></tr></thead><tbody>{% for b in bookings %}<tr><td>{{ b.booking_code }}</td><td>{{ b.car_name }}</td><td>{{ b.pickup_date.strftime('%d-%m-%Y') }}</td><td>{{ b.return_date.strftime('%d-%m-%Y') }}</td><td><span class="status status-{{ b.status|lower }}">{{ b.status }}</span></td><td>{% if b.status == 'Pending' %}<form method="post" action="{{ url_for('cancel_my_booking', booking_code=b.booking_code) }}" onsubmit="return confirm('Cancel this booking?')"><button class="btn btn-danger btn-small" type="submit">Cancel</button></form>{% else %}—{% endif %}</td></tr>{% else %}<tr><td colspan="6" class="empty-cell">You have no bookings linked to this account yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

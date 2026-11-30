@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Car Booking | BOOKMYCAR.COM{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">RESERVATION</span><h1>Car Booking Form</h1><p>Enter customer details and preferred rental dates.</p></div></section>
+<section class="wrap section-block narrow-wrap">
+  <div class="booking-car-strip"><img src="{{ car.image_url or url_for('static', filename='images/car-placeholder.svg') }}" alt=""><div><b>{{ car.name }}</b><span>{{ car.category }} · {{ car.seats }} seats · ₹{{ '%.2f'|format(car.rate_per_km) }} per km</span></div><a href="{{ url_for('car_detail', car_id=car.id) }}">View details</a></div>
+  <form method="post" class="form-panel">
+    <h2>Customer Information</h2>
+    <div class="form-grid">
+      <label>Enter Name *<input name="customer_name" required value="{{ request.form.get('customer_name', user.name if user else '') }}"></label>
+      <label>Contact Number *<input name="phone" type="tel" required value="{{ request.form.get('phone', user.contact if user else '') }}" placeholder="e.g. 9876543210"></label>
+      <label class="full-field">Enter Address *<input name="address" required value="{{ request.form.get('address','') }}"></label>
+      <label>Enter City *<input name="city" required value="{{ request.form.get('city','') }}"></label>
+      <label>Enter Country *<input name="country" required value="{{ request.form.get('country','India') }}"></label>
+      <label>Enter Pincode *<input name="pincode" required value="{{ request.form.get('pincode','') }}"></label>
+      <label>Gender<select name="gender"><option value="">Prefer not to say</option><option {% if request.form.get('gender')=='Male' %}selected{% endif %}>Male</option><option {% if request.form.get('gender')=='Female' %}selected{% endif %}>Female</option><option {% if request.form.get('gender')=='Other' %}selected{% endif %}>Other</option></select></label>
+    </div>
+    <h2 class="form-section-title">Booking Information</h2>
+    <div class="form-grid">
+      <label class="full-field">Pickup Location *<input name="pickup_location" required value="{{ request.form.get('pickup_location','') }}" placeholder="Enter pickup location"></label>
+      <label>Pickup Date *<input type="date" name="pickup_date" min="{{ today }}" required value="{{ request.form.get('pickup_date','') }}"></label>
+      <label>Pickup Time *<input type="time" name="pickup_time" required value="{{ request.form.get('pickup_time','10:00') }}"></label>
+      <label>Return Date *<input type="date" name="return_date" min="{{ today }}" required value="{{ request.form.get('return_date','') }}"></label>
+    </div>
+    <p class="form-note">* Required fields. The booking will be saved with Pending status until reviewed by the administrator.</p>
+    <button class="btn btn-gold btn-wide" type="submit">Continue to Checkout</button>
+  </form>
+</section>
+{% endblock %}

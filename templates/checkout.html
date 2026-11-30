@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | BOOKMYCAR.COM{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">BOOKING CHECKOUT</span><h1>Your Information</h1><p>Review your booking details before continuing.</p></div></section>
+<section class="wrap section-block narrow-wrap">
+  <div class="receipt-card">
+    <div class="receipt-top"><span>BOOKMYCAR.COM</span><b>BOOKING SUMMARY</b></div>
+    <div class="receipt-code">BOOKING ID <strong>{{ booking.booking_code }}</strong></div>
+    <div class="receipt-grid">
+      <div><small>Customer Name</small><b>{{ booking.customer_name }}</b></div><div><small>Address</small><b>{{ booking.address }}, {{ booking.city }}</b></div>
+      <div><small>Car Model</small><b>{{ booking.car_name }}</b></div><div><small>Car Number</small><b>{{ booking.registration_no }}</b></div>
+      <div><small>Pickup Date</small><b>{{ booking.pickup_date.strftime('%d-%m-%Y') }}</b></div><div><small>Pickup Time</small><b>{{ booking.pickup_time|string|truncate(5, True, '') }}</b></div>
+      <div><small>Return Date</small><b>{{ booking.return_date.strftime('%d-%m-%Y') }}</b></div><div><small>Location</small><b>{{ booking.pickup_location }}</b></div>
+      <div><small>Contact</small><b>{{ booking.phone }}</b></div><div><small>Booking Status</small><b><span class="status status-{{ booking.status|lower }}">{{ booking.status }}</span></b></div>
+    </div>
+    <p class="receipt-note">Please verify the information above. The bank page is a demonstration of the screen shown in the project presentation; it does not process a real payment.</p>
+    <form method="post"><button class="btn btn-gold btn-wide" type="submit">Proceed to Choose Bank</button></form>
+  </div>
+</section>
+{% endblock %}

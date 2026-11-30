@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Customer Feedback | BOOKMYCAR.COM{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">ADMINISTRATION</span><h1>Customer Feedback</h1><p>Comments submitted through the website.</p></div></section>
+<section class="wrap section-block"><div class="feedback-list">{% for item in messages %}<article class="feedback-card"><div><b>{{ item.customer_name }}</b><small>{{ item.email or 'No email supplied' }} · {{ item.created_at }}</small></div><p>{{ item.message }}</p></article>{% else %}<p class="empty-state">No feedback has been submitted yet.</p>{% endfor %}</div></section>
+{% endblock %}
